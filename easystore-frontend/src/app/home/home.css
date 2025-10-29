@@ -1,0 +1,23 @@
+.home-container {
+  display: flex;
+}
+
+.home-main-content {
+  display: flex;
+  gap: 20px; /* 侧边栏和主内容区的间距 */
+  width: 100%;
+}
+
+/* 左侧分类栏 */
+.category-sidebar {
+  flex: 0 0 250px; /* 不拉伸，不收缩，基础宽度 250px */
+}
+
+/* 右侧主内容区 */
+.home-right-column {
+  flex: 1; /* 占据剩余的所有空间 */
+  min-width: 0; /* 防止 flex item 溢出 */
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Banner 和推荐商品之间的间距 */
+}

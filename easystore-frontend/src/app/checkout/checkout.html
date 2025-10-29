@@ -1,0 +1,41 @@
+<div class="checkout-container">
+  <h2>Shipping Information</h2>
+  <form [formGroup]="checkoutForm" (ngSubmit)="onSubmit()">
+    <div class="form-field">
+      <label for="receiver">Receiver Name</label>
+      <input id="receiver" type="text" formControlName="receiver">
+      <div *ngIf="checkoutForm.get('receiver')?.invalid && checkoutForm.get('receiver')?.touched" class="error-message">
+        Receiver name is required.
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label for="phone">Phone Number</label>
+      <input id="phone" type="text" formControlName="phone">
+      <div *ngIf="checkoutForm.get('phone')?.invalid && checkoutForm.get('phone')?.touched" class="error-message">
+        Phone number is required.
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label for="shippingAddress">Shipping Address</label>
+      <textarea id="shippingAddress" formControlName="shippingAddress" rows="3"></textarea>
+      <div *ngIf="checkoutForm.get('shippingAddress')?.invalid && checkoutForm.get('shippingAddress')?.touched" class="error-message">
+        Shipping address is required.
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label for="paymentMethod">Payment Method</label>
+      <input id="paymentMethod" type="text" formControlName="paymentMethod">
+    </div>
+
+    <button type="submit" class="submit-order-btn" [disabled]="checkoutForm.invalid || isSubmitting">
+      {{ isSubmitting ? 'Placing Order...' : 'Place Order' }}
+    </button>
+
+    <div *ngIf="errorMessage" class="submission-error">
+      {{ errorMessage }}
+    </div>
+  </form>
+</div>

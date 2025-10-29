@@ -1,0 +1,86 @@
+<div class="product-detail-container">
+  <!-- 1. 加载状态 -->
+  <div *ngIf="!product && !errorMsg" class="loading-placeholder">
+    Loading product details...
+  </div>
+
+  <!-- 2. 错误状态 -->
+  <div *ngIf="errorMsg" class="error-placeholder">
+    <h2>Oops! Product Not Found</h2>
+    <p>{{ errorMsg }}</p>
+    <a routerLink="/" class="back-link">Go back to Home</a>
+  </div>
+
+  <!-- 3. 成功状态 -->
+  <div *ngIf="product" class="product-detail-content">
+    <div class="product-image-container">
+      <img [src]="product.imageUrl" [alt]="product.name" class="product-image">
+    </div>
+    <div class="product-info-container">
+      <h1 class="product-name">{{ product.name }}</h1>
+      <p class="product-price">¥{{ product.price | number:'1.2-2' }}</p>
+      <p class="product-description">A wonderful product that you will absolutely love. More details coming soon!</p>
+      <button class="add-to-cart-btn" (click)="onAddToCart()" [disabled]="addingToCart">
+        <span *ngIf="!addingToCart && !addToCartSuccess">Add to Cart</span>
+        <span *ngIf="addingToCart">Adding...</span>
+        <span *ngIf="!addingToCart && addToCartSuccess">Added! ✔</span>
+      </button>
+      <a routerLink="/" class="back-link">Continue Shopping</a>
+    </div>
+  </div>
+
+  <!-- 新增：相关商品推荐区 -->
+  <div *ngIf="product" class="section-card related-products-section">
+    <h2>You might also like（mock）</h2>
+    <div class="related-products-grid">
+      <!-- 模拟相关商品，实际应从后端获取 -->
+      <div class="related-product-card">
+        <a routerLink="/products/23">
+          <img src="https://picsum.photos/seed/101/150/150" alt="Related Product 1" class="related-product-image">
+          <div class="related-product-info">
+            <p class="related-product-name">Related Item A</p>
+            <p class="related-product-price">¥199.00</p>
+          </div>
+        </a>
+      </div>
+      <div class="related-product-card">
+        <a routerLink="/products/21">
+          <img src="https://picsum.photos/seed/102/150/150" alt="Related Product 2" class="related-product-image">
+          <div class="related-product-info">
+            <p class="related-product-name">Related Item B</p>
+            <p class="related-product-price">¥299.00</p>
+          </div>
+        </a>
+      </div>
+      <div class="related-product-card">
+        <a routerLink="/products/22">
+          <img src="https://picsum.photos/seed/103/150/150" alt="Related Product 3" class="related-product-image">
+          <div class="related-product-info">
+            <p class="related-product-name">Related Item C</p>
+            <p class="related-product-price">¥399.00</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新增：顾客评价区 -->
+  <div *ngIf="product" class="section-card customer-reviews-section">
+    <h2>Customer Reviews(mock)</h2>
+    <div class="review-item">
+      <div class="review-header">
+        <strong>John Doe</strong> <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+      </div>
+      <p class="review-text">"This product exceeded my expectations! Highly recommend."</p>
+      <span class="review-date">2 days ago</span>
+    </div>
+    <div class="review-item">
+      <div class="review-header">
+        <strong>Jane Smith</strong> <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+      </div>
+      <p class="review-text">"Fantastic quality and fast shipping. Will buy again!"</p>
+      <span class="review-date">1 week ago</span>
+    </div>
+    <button class="view-all-reviews-btn">View All Reviews</button>
+  </div>
+</div>

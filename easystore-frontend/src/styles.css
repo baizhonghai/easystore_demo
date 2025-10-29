@@ -1,0 +1,28 @@
+/* You can add global styles to this file, and also import other style files */
+
+/* 1. 全局引入 Material Icons 字体库 */
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+body {
+  margin: 0; /* 移除 body 的默认外边距 */
+  font-family: sans-serif;
+  padding: 0; /* 移除 body 的默认内边距，以及之前设置的 2rem */
+}
+
+/* Style for navigation links */
+a {
+  color: #337ab7; /* A standard blue for links */
+  text-decoration: none; /* Remove underline by default */
+  cursor: pointer; /* Ensure the cursor is a pointer */
+}
+
+/* Style for when the mouse is over the link */
+a:hover {
+  color: #23527c; /* Darken the blue on hover */
+  text-decoration: underline; /* Add underline on hover */
+}
+
+/* 2. 为 material-icons 类提供基础样式 */
+.material-icons {
+  vertical-align: middle;
+}

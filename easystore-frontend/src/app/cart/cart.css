@@ -1,0 +1,156 @@
+.cart-page-container {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 20px;
+}
+
+.cart-page-container h1 {
+  font-size: 2em;
+  font-weight: 600;
+  margin-bottom: 25px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #f0f0f0;
+  color: #2c3e50;
+}
+
+/* Individual item card */
+.cart-item-card {
+  display: flex;
+  align-items: center;
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  transition: box-shadow 0.3s ease;
+}
+
+.cart-item-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.item-image {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-right: 20px;
+}
+
+.item-info {
+  flex-grow: 1;
+}
+
+.item-name {
+  font-size: 1.2em;
+  font-weight: bold;
+  margin: 0 0 5px 0;
+  color: #34495e;
+}
+
+.item-price {
+  font-size: 1.1em;
+  color: #e74c3c;
+  margin: 0 0 10px 0;
+}
+
+.item-quantity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.item-quantity label {
+  font-size: 0.9em;
+  color: #7f8c8d;
+}
+
+.quantity-input {
+  width: 60px;
+  padding: 5px 8px;
+  text-align: center;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.item-actions {
+  margin-left: 20px;
+}
+
+.remove-btn {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.remove-btn:hover {
+  background-color: #c0392b;
+}
+
+/* Cart Summary Section */
+.cart-summary {
+  margin-top: 30px;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 20px;
+}
+
+.total-price {
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.total-price span {
+  color: #e74c3c;
+}
+
+.checkout-btn {
+  display: inline-block;
+  padding: 12px 25px;
+  background-color: #27ae60;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-size: 1.1em;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.checkout-btn:hover {
+  background-color: #229954;
+}
+
+/* Empty Cart and Loading States */
+.empty-cart-placeholder,
+.loading-placeholder {
+  text-align: center;
+  padding: 50px;
+  font-size: 1.2em;
+  color: #7f8c8d;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+}
+
+.continue-shopping-btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 20px;
+  background-color: #3498db;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.continue-shopping-btn:hover {
+  background-color: #2980b9;
+}

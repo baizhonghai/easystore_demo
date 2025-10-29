@@ -1,0 +1,46 @@
+<div class="order-detail-container">
+  <ng-container *ngIf="order$ | async as order; else loadingOrError">
+    <div class="order-header">
+      <h1>Order #{{ order.id }}</h1>
+      <span class="order-status status-{{ order.status | lowercase }}">{{ order.status }}</span>
+    </div>
+
+    <div class="order-summary-card">
+      <h2>Order Summary</h2>
+      <div class="summary-grid">
+        <div><strong>Order Date:</strong> {{ order.createdAt | date:'longDate' }}</div>
+        <div><strong>Payment Method:</strong> {{ order.paymentMethod || 'N/A' }}</div>
+        <div><strong>Grand Total:</strong> <span class="total-price">¥{{ order.totalPrice | number:'1.2-2' }}</span></div>
+      </div>
+    </div>
+
+    <div class="details-grid">
+      <div class="shipping-details-card">
+        <h2>Shipping To</h2>
+        <p><strong>{{ order.receiver }}</strong></p>
+        <p>{{ order.shippingAddress }}</p>
+        <p>Phone: {{ order.phone }}</p>
+      </div>
+
+      <div class="items-ordered-card">
+        <h2>Items Ordered</h2>
+        <div *ngFor="let item of order.items" class="order-item">
+          <img [src]="item.imageUrl" [alt]="item.productName" class="item-image">
+          <div class="item-info">
+            <a [routerLink]="['/products', item.productId]" class="item-name">{{ item.productName }}</a>
+            <div class="item-price-quantity">
+              <span>¥{{ item.priceSnapshot | number:'1.2-2' }}</span>
+              <span>&times; {{ item.quantity }}</span>
+            </div>
+          </div>
+          <div class="item-total">¥{{ (item.priceSnapshot * item.quantity) | number:'1.2-2' }}</div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #loadingOrError>
+    <div *ngIf="errorMsg" class="error-placeholder">{{ errorMsg }}</div>
+    <div *ngIf="!errorMsg" class="loading-placeholder">Loading order details...</div>
+  </ng-template>
+</div>

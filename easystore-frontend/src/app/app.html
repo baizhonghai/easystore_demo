@@ -1,0 +1,47 @@
+<header class="main-header">
+  <div class="header-left">
+    <a routerLink="/" class="logo">{{ title() }}</a>
+  </div>
+
+  <div class="header-center">
+    <form (ngSubmit)="onSearch()" class="search-form">
+      <input type="text" [(ngModel)]="searchTerm" name="searchTerm" placeholder="Search for products..." class="search-input">
+      <button type="submit" class="search-button">Search</button>
+    </form>
+  </div>
+
+  <div class="header-right">
+    <nav class="main-nav">
+      <div class="dropdown-container">
+        <a class="dropdown-toggle">
+          <span *ngIf="loggedInUser(); else defaultUserText">{{ loggedInUser() }}</span>
+          <ng-template #defaultUserText>EasyStore</ng-template>
+          <span class="material-icons dropdown-arrow">arrow_drop_down</span>
+        </a>
+        <div class="dropdown-menu">
+          <ng-container *ngIf="loggedInUser()">
+            <a routerLink="/orders">My Orders</a>
+            <a (click)="logout()">Logout</a>
+          </ng-container>
+          <ng-container *ngIf="!loggedInUser()">
+            <a routerLink="/login">Login</a>
+          </ng-container>
+        </div>
+      </div>
+    </nav>
+    <div class="cart-container">
+      <a (click)="cartService.toggleSideCart()" class="cart-icon">
+        <span class="material-icons">shopping_cart</span>
+        <span *ngIf="cartItemCount() > 0" class="cart-badge">{{ cartItemCount() }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="main-content">
+  <!-- 路由渲染出口 -->
+  <router-outlet></router-outlet>
+</main>
+
+<!-- Side Cart Component -->
+<app-side-cart></app-side-cart>

@@ -1,0 +1,26 @@
+<div class="category-container">
+  <ul class="category-list">
+    <!-- 遍历 categories 数组，并为每个分类创建一个列表项 -->
+    <li *ngFor="let category of categories"
+        (mouseenter)="onCategoryHover(category)"
+        (mouseleave)="onMouseLeave()"
+        [class.active]="hoveredCategory === category">
+      <span class="main-category-link">
+        {{ category.name }}
+      </span>
+
+      <!-- 子分类面板 -->
+      <div *ngIf="category.children && category.children.length > 0 && hoveredCategory === category"
+           class="subcategory-panel">
+        <ul class="subcategory-list">
+          <li *ngFor="let subcategory of category.children">
+            <a [routerLink]="['/search']" [queryParams]="{ categoryId: subcategory.id }" class="subcategory-link">
+              {{ subcategory.name }}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </li>
+  </ul>
+  <p *ngIf="errorMsg" class="error-text">{{ errorMsg }}</p>
+</div>

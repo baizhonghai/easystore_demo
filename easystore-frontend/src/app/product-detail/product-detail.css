@@ -1,0 +1,228 @@
+/* /Users/bzh/Code/relation/easystore-frontend/src/app/product-detail/product-detail.css */
+
+.product-detail-container {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 20px;
+}
+
+/* 加载和错误状态 */
+.loading-placeholder, .error-placeholder {
+  text-align: center;
+  padding: 50px;
+  font-size: 1.2em;
+  color: #7f8c8d;
+}
+.error-placeholder h2 {
+  margin-top: 0;
+}
+.error-placeholder {
+  color: #e74c3c;
+}
+
+/* 主要内容区域 - 使用 Grid 布局 */
+.product-detail-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* 响应式布局：在小屏幕上改为单列 */
+@media (max-width: 768px) {
+  .product-detail-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 商品图片 */
+.product-image-container {
+  text-align: center;
+}
+.product-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* 商品信息 */
+.product-info-container {
+  display: flex;
+  flex-direction: column;
+}
+.product-name {
+  font-size: 2em;
+  font-weight: 600;
+  margin: 0 0 10px 0;
+  color: #2c3e50;
+}
+.product-price {
+  font-size: 1.8em;
+  font-weight: bold;
+  color: #e74c3c;
+  margin: 0 0 20px 0;
+}
+.product-description {
+  font-size: 1em;
+  line-height: 1.6;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+/* 按钮和链接 */
+.add-to-cart-btn {
+  padding: 12px 25px;
+  font-size: 1em;
+  font-weight: bold;
+  color: white;
+  background-color: #007bff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.1s;
+  margin-bottom: 15px;
+}
+.add-to-cart-btn:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+.add-to-cart-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+.add-to-cart-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.back-link {
+  color: #3498db;
+  text-decoration: none;
+  font-size: 0.9em;
+}
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* --- 新增区块的样式 --- */
+
+/* 通用区块卡片样式 */
+.section-card {
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 40px; /* 与上方内容保持距离 */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  grid-column: 1 / -1; /* 让新区块横跨整个网格 */
+}
+
+.section-card h2 {
+  margin-top: 0;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  font-size: 1.4em;
+  color: #34495e;
+}
+
+/* 相关商品推荐区 */
+.related-products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 20px;
+}
+
+.related-product-card {
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  overflow: hidden;
+  text-align: center;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.related-product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.related-product-card a {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  padding: 10px;
+}
+
+.related-product-image {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.related-product-name {
+  font-weight: 600;
+  margin: 0 0 5px 0;
+  color: #333;
+  font-size: 0.9em;
+}
+
+.related-product-price {
+  color: #e74c3c;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* 顾客评价区 */
+.review-item {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 15px 0;
+}
+
+.review-item:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.review-header .stars {
+  color: #f39c12; /* 黄色星星 */
+  font-size: 1.1em;
+}
+
+.review-text {
+  margin: 5px 0;
+  line-height: 1.6;
+  color: #555;
+  font-style: italic;
+}
+
+.review-date {
+  font-size: 0.8em;
+  color: #999;
+  display: block;
+  text-align: right;
+}
+
+.view-all-reviews-btn {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background-color: #f0f0f0;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: background-color 0.3s;
+  font-weight: bold;
+}
+
+.view-all-reviews-btn:hover {
+  background-color: #e0e0e0;
+}
+

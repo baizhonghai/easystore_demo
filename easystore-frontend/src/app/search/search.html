@@ -1,0 +1,18 @@
+<div class="search-results-container">
+  <h2>{{ searchTitle$ | async }}</h2>
+  <div *ngIf="products$ | async as products; else loading" class="search-results-content">
+    <div *ngIf="products.length > 0; else noResults" class="products-grid">
+      <div *ngFor="let product of products" class="product-card">
+        <a [routerLink]="['/products', product.id]" class="product-link">
+          <img class="product-image" [src]="product.imageUrl" [alt]="product.name">
+          <div class="product-info">
+            <div class="product-name">{{ product.name }}</div>
+            <div class="product-price">¥{{ product.price | number:'1.2-2' }}</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <ng-template #noResults><p>No products found.</p></ng-template>
+  </div>
+  <ng-template #loading><p>Loading...</p></ng-template>
+</div>

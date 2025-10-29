@@ -1,0 +1,93 @@
+/* 整体容器 */
+.category-container {
+  width: 220px; /* 侧边栏宽度 */
+  background-color: #f8f8f8;
+  border-right: 1px solid #eee;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+  padding: 10px 0;
+}
+
+/* 主分类列表 */
+.category-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.category-list li {
+  position: relative; /* 确保子菜单可以相对于此定位 */
+  padding: 0;
+  margin: 0;
+}
+
+.main-category-link {
+  display: block;
+  padding: 12px 15px;
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  border-bottom: 1px solid #eee;
+}
+
+.main-category-link:hover,
+.category-list li.active .main-category-link {
+  background-color: #007bff;
+  color: white;
+}
+
+/* 错误信息 */
+.error-text {
+  color: #e74c3c;
+  text-align: center;
+  padding: 10px;
+  font-size: 0.9em;
+}
+
+/* 子分类面板 */
+.subcategory-panel {
+  position: absolute;
+  top: 0;
+  left: 100%; /* 位于主分类项的右侧 */
+  width: 200px; /* 子菜单宽度 */
+  background-color: #fff;
+  border: 1px solid #ddd;
+  box-shadow: 3px 0 8px rgba(0,0,0,0.1);
+  z-index: 10; /* 确保子菜单浮在其他内容之上 */
+  visibility: hidden; /* 默认隐藏 */
+  opacity: 0; /* 默认透明 */
+  transform: translateX(10px); /* 默认向右偏移 */
+  transition: visibility 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+  border-radius: 0 5px 5px 0;
+}
+
+/* 鼠标悬停在主分类项上时显示子分类面板 */
+.category-list li.active .subcategory-panel {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(0); /* 滑入 */
+}
+
+/* 子分类列表 */
+.subcategory-list {
+  list-style: none;
+  padding: 5px 0;
+  margin: 0;
+}
+
+.subcategory-list li {
+  padding: 0;
+}
+
+.subcategory-link {
+  display: block;
+  padding: 10px 15px;
+  color: #555;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.subcategory-link:hover {
+  background-color: #f0f0f0;
+  color: #007bff;
+}

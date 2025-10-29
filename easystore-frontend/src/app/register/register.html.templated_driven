@@ -1,0 +1,14 @@
+<h2>Register</h2>
+<form (ngSubmit)="registerUser()">
+  <label>Username:</label>
+  <input type="text" [(ngModel)]="username" name="username"><br>
+  <label>Email:</label>
+  <input type="email" [(ngModel)]="email" name="email"><br>
+  <label>Password:</label>
+  <input type="password" [(ngModel)]="password" name="password"><br>
+  <label>Confirm Password:</label>
+  <input type="password" [(ngModel)]="confirmPassword" name="confirmPassword"><br>
+  <button type="submit">Register</button>
+</form>
+<p style="color:red">{{ errorMsg }}</p>
+<p style="color:green">{{ successMsg }}</p>

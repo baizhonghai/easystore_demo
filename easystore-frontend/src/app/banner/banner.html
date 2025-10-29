@@ -1,0 +1,17 @@
+<div class="banner-container">
+  <div *ngIf="banners.length > 0" class="banner-slide">
+    <a [routerLink]="banners[currentBannerIndex].link">
+      <img [src]="banners[currentBannerIndex].imageUrl" [alt]="'Banner ' + banners[currentBannerIndex].id" />
+    </a>
+  </div>
+  <div *ngIf="banners.length === 0 && !errorMsg" class="loading-placeholder">Loading...</div>
+  <div *ngIf="errorMsg" class="error-placeholder">{{ errorMsg }}</div>
+
+  <!-- 指示器容器 -->
+  <div *ngIf="banners.length > 1" class="banner-dots">
+    <span *ngFor="let banner of banners; let i = index"
+          class="dot"
+          [class.active]="i === currentBannerIndex"
+          (click)="goToSlide(i)"></span>
+  </div>
+</div>

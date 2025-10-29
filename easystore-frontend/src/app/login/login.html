@@ -1,0 +1,32 @@
+<div class="login-container">
+  <div class="login-card">
+    <h2>Login</h2>
+
+    <form [formGroup]="loginForm" (ngSubmit)="loginUser()">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" placeholder="Enter your email" required>
+        <small *ngIf="isInvalid('email')" class="error-text">
+          Please enter a valid email address.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" type="password" formControlName="password" placeholder="Enter your password" required>
+        <small *ngIf="isInvalid('password')" class="error-text">
+          Password is required.
+        </small>
+      </div>
+
+      <button type="submit" [disabled]="loginForm.invalid">Login</button>
+    </form>
+
+    <p *ngIf="errorMsg" class="message error">{{ errorMsg }}</p>
+    <p *ngIf="successMsg" class="message success">{{ successMsg }}</p>
+
+    <div class="extra-links">
+      <p>Don't have an account? <a routerLink="/register">Register here</a></p>
+    </div>
+  </div>
+</div>

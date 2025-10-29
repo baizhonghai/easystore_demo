@@ -1,0 +1,79 @@
+import { Component, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms'; // 1. 导入 FormsModule
+import { HttpClient, HttpClientModule } from '@angular/common/http'; // 导入 HttpClient
+import { CommonModule } from '@angular/common'; // 导入 CommonModule 以便在模板中使用 *ngIf 等
+
+@Component({
+  selector: 'app-register',
+  standalone: true,
+  imports: [
+    CommonModule, // 2. 在 imports 数组中添加
+    FormsModule,
+    HttpClientModule // 引入 HttpClientModule
+  ],
+  templateUrl: './register.html',
+  styleUrls: ['./register.css']
+})
+export class Register {
+  // 3. 定义与模板中 ngModel 绑定的属性
+  username = '';
+  email = '';
+  password = '';
+  confirmPassword = '';
+  errorMsg = '';
+  successMsg = '';
+
+  // 注入 HttpClient 服务
+  http = inject(HttpClient);
+
+  // 4. 实现表单提交时调用的方法
+  registerUser() {
+    // 清空之前的消息
+    this.errorMsg = '';
+    this.successMsg = '';
+
+    console.log('Register button clicked!');
+    console.log('Username:', this.username);
+    console.log('Email:', this.email);
+
+    // 在这里添加你的注册逻辑，例如发送 HTTP 请求
+    // 下面是一个简单的验证示例
+    if (this.password !== this.confirmPassword) {
+      this.errorMsg = 'Passwords do not match!';
+      return;
+    }
+
+    if (!this.username || !this.email || !this.password) {
+      this.errorMsg = 'Please fill in all fields.';
+      return;
+    }
+
+    // 准备发送到后端的数据
+    const userData = {
+      username: this.username,
+      email: this.email,
+      password: this.password
+    };
+
+    // 发送 POST 请求到后端 API
+    console.log('Attempting to register user with data:', userData); // 添加此行，查看发送的数据
+    this.http.post('https://localhost:7095/api/users/register', userData)
+      .subscribe({
+        next: (response: any) => {
+          // 请求成功
+          this.successMsg = `User "${this.username}" registered successfully!`;
+          console.log('Registration successful', response);
+          // 可以在这里重置表单
+          // this.username = '';
+          // this.email = '';
+          // this.password = '';
+          // this.confirmPassword = '';
+        },
+        error: (error) => {
+          // 请求失败
+          this.errorMsg = error.error?.message || 'Registration failed. Please try again.';
+          console.error('Registration failed', error);
+        }
+      });
+  }
+}

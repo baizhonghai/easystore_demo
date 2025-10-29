@@ -1,0 +1,20 @@
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+builder.Services.AddControllers(); // register controllers
+builder.Services.AddOpenApi();
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+}
+
+app.UseHttpsRedirection();
+// 根 URL 欢迎页
+app.MapGet("/", () => "Welcome to EasyStore API!");
+app.MapControllers(); // map all controllers
+
+app.Run();
